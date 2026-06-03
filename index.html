@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoK 20M+ F2P Rehber — Rise of Kingdoms Strateji</title>
+<style>
+:root{--bg:#0a0e17;--bg2:#111827;--bg3:#1a2332;--card:#1e293b;--border:#2a3a50;--primary:#3b82f6;--primary2:#60a5fa;--accent:#f59e0b;--green:#10b981;--red:#ef4444;--purple:#8b5cf6;--cyan:#06b6d4;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+/* HEADER */
+.hero{background:linear-gradient(135deg,#0a0e17 0%,#1a1a3e 50%,#0d1b2a 100%);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,rgba(59,130,246,0.08) 0%,transparent 60%);animation:heroGlow 8s ease-in-out infinite}
+@keyframes heroGlow{0%,100%{transform:translate(0,0)}50%{transform:translate(5%,5%)}}
+.hero h1{font-size:3rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#a78bfa,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem;position:relative}
+.hero .subtitle{font-size:1.3rem;color:var(--text2);max-width:700px;margin:0 auto 1.5rem;position:relative}
+.hero .badge{display:inline-block;padding:.4rem 1rem;border-radius:20px;font-size:.85rem;font-weight:600;margin:.3rem;position:relative}
+.badge-blue{background:rgba(59,130,246,.2);color:var(--primary2);border:1px solid rgba(59,130,246,.3)}
+.badge-green{background:rgba(16,185,129,.2);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+.badge-orange{background:rgba(245,158,11,.2);color:var(--accent);border:1px solid rgba(245,158,11,.3)}
+.badge-purple{background:rgba(139,92,246,.2);color:var(--purple);border:1px solid rgba(139,92,246,.3)}
+/* NAV */
+nav{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+nav ul{display:flex;list-style:none;justify-content:center;flex-wrap:wrap;gap:0;padding:0}
+nav li a{display:block;padding:.8rem 1.2rem;color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;transition:all .2s;border-bottom:2px solid transparent}
+nav li a:hover,nav li a.active{color:var(--primary2);border-bottom-color:var(--primary);background:rgba(59,130,246,.05)}
+/* LAYOUT */
+.container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+.section{margin-bottom:3rem}
+.section-title{font-size:1.8rem;font-weight:700;color:var(--primary2);margin-bottom:1.5rem;padding-bottom:.5rem;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:.8rem}
+.section-title .icon{font-size:2rem}
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.2rem;transition:border-color .2s}
+.card:hover{border-color:var(--primary)}
+.card h3{color:var(--primary2);font-size:1.2rem;margin-bottom:.8rem}
+.card h4{color:var(--accent);font-size:1.05rem;margin:1rem 0 .5rem}
+.card p{color:var(--text2);margin:.5rem 0}
+.card ul,.card ol{color:var(--text2);padding-left:1.5rem;margin:.5rem 0}
+.card li{margin:.4rem 0}
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+table th{background:var(--bg3);color:var(--primary2);padding:.8rem;text-align:left;font-weight:600;border-bottom:2px solid var(--border)}
+table td{padding:.7rem .8rem;border-bottom:1px solid var(--border);color:var(--text2)}
+table tr:hover{background:rgba(59,130,246,.03)}
+/* HIGHLIGHT BOXES */
+.box{border-radius:10px;padding:1.2rem;margin:1rem 0;font-size:.95rem}
+.box-info{background:rgba(59,130,246,.08);border-left:4px solid var(--primary)}
+.box-warn{background:rgba(245,158,11,.08);border-left:4px solid var(--accent)}
+.box-danger{background:rgba(239,68,68,.08);border-left:4px solid var(--red)}
+.box-success{background:rgba(16,185,129,.08);border-left:4px solid var(--green)}
+.box-purple{background:rgba(139,92,246,.08);border-left:4px solid var(--purple)}
+.box strong{display:block;margin-bottom:.4rem;font-size:1.05rem}
+.box-info strong{color:var(--primary2)}
+.box-warn strong{color:var(--accent)}
+.box-danger strong{color:var(--red)}
+.box-success strong{color:var(--green)}
+.box-purple strong{color:var(--purple)}
+/* COMMANDER GRID */
+.commander-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin:1rem 0}
+.commander-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center;transition:all .2s}
+.commander-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.commander-card .name{font-size:1.1rem;font-weight:700;color:var(--accent);margin-bottom:.3rem}
+.commander-card .role{font-size:.8rem;color:var(--text3);margin-bottom:.5rem}
+.commander-card .desc{font-size:.85rem;color:var(--text2)}
+.commander-card .tier{display:inline-block;padding:.2rem .6rem;border-radius:10px;font-size:.7rem;font-weight:700;margin-bottom:.5rem}
+.tier-s{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000}
+.tier-a{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff}
+.tier-b{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+/* PROGRESS BAR */
+.progress-bg{background:var(--bg3);border-radius:8px;height:24px;overflow:hidden;margin:.5rem 0}
+.progress-fill{height:100%;border-radius:8px;display:flex;align-items:center;padding-left:10px;font-size:.75rem;font-weight:700;color:#fff;transition:width 1s}
+/* TABS */
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.tab-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:.5rem 1.2rem;border-radius:8px;cursor:pointer;font-size:.9rem;transition:all .2s}
+.tab-btn:hover,.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+/* TOC */
+.toc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+.toc h3{color:var(--primary2);margin-bottom:.8rem}
+.toc ol{padding-left:1.2rem}
+.toc li{margin:.3rem 0}
+.toc a{color:var(--text2);text-decoration:none;font-size:.9rem;transition:color .2s}
+.toc a:hover{color:var(--primary2)}
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--text3);font-size:.85rem;margin-top:3rem}
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{font-size:2rem}
+  .hero .subtitle{font-size:1rem}
+  nav li a{padding:.6rem .8rem;font-size:.75rem}
+  .container{padding:1rem}
+  .section-title{font-size:1.4rem}
+  .commander-grid{grid-template-columns:1fr}
+}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>⚔️ Rise of Kingdoms</h1>
+  <div class="subtitle">20M+ Güç Sonrası F2P (Ücretsiz) Oyuncu Rehberi — 2025/2026 Güncel Strateji</div>
+  <div style="margin-top:1rem">
+    <span class="badge badge-blue">📊 Kapsamlı Strateji</span>
+    <span class="badge badge-green">💎 Kaynak Yönetimi</span>
+    <span class="badge badge-orange">🏆 KVK & Savaş</span>
+    <span class="badge badge-purple">👑 Komutan Rehberi</span>
+  </div>
+  <p style="color:var(--text3);font-size:.85rem;margin-top:1.5rem">Son güncelleme: Haziran 2026 — Tüm bilgiler topluluk deneyimleri, YouTube içerikleri ve forum tartışmalarından derlenmiştir.</p>
+</div>
+
+<nav>
+  <ul>
+    <li><a href="#genel" class="active">📋 Genel Bakış</a></li>
+    <li><a href="#kaynak">💎 Kaynak Yönetimi</a></li>
+    <li><a href="#komutan">👑 Komutanlar</a></li>
+    <li><a href="#medeni">🏛️ Medeniyet Seçimi</a></li>
+    <li><a href="#kvk">⚔️ KVK Stratejisi</a></li>
+    <li><a href="#yapilmali">✅ Yapılması Gerekenler</a></li>
+    <li><a href="#yapmamali">❌ Yapılmaması Gerekenler</a></li>
+    <li><a href="#hile">🎯 İpuçları & Hileler</a></li>
+    <li><a href="#checklist">📝 Günlük Checklist</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc" id="genel">
+  <h3>📑 İçindekiler</h3>
+  <ol>
+    <li><a href="#genel">Genel Bakış — 20M+ Sonrasında Neler Değişir?</a></li>
+    <li><a href="#kaynak">Kaynak Yönetimi — Altın, Hızlandırıcı, VIP</a></li>
+    <li><a href="#komutan">Komutan Rehberi — F2P Dostu En İyi Komutanlar</a></li>
+    <li><a href="#medeni">Medeniyet Seçimi — Ne Zaman Ne Geçiş Yapmalı?</a></li>
+    <li><a href="#kvk">KVK Stratejisi — Sürgün Savaşları</a></li>
+    <li><a href="#yapilmali">Yapılması Gerekenler (DO's)</a></li>
+    <li><a href="#yapmamali">Yapılmaması Gerekenler (DON'Ts)</a></li>
+    <li><a href="#hile">İpuçları & Gizli Mekanikler</a></li>
+    <li><a href="#checklist">Günlük / Haftalık Checklist</a></li>
+  </ol>
+</div>
+
+<!-- GENEL BAKIŞ -->
+<div class="section" id="genel">
+  <h2 class="section-title"><span class="icon">📋</span> Genel Bakış — 20M+ Sonrasında Neler Değişir?</h2>
+  
+  <div class="box box-info">
+    <strong>🎯 20M+ Güç Nedir?</strong>
+    20 milyon güç, RoK'da "orta-üst seviye" oyuncu sınırını belirler. Bu noktadan sonra oyun dinamikleri kökten değişir: KVK'lar ciddileşir, kaynak ihtiyacı katlanır ve stratejik hatalar cezası çok ağırlaşır.
+  </div>
+
+  <div class="card">
+    <h3>📊 Oyun Evreleri Karşılaştırması</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Özellik</th><th>0-10M (Erken)</th><th>10-20M (Orta)</th><th>20M+ (Üst Seviye)</th></tr>
+      <tr><td><strong>Ana Odak</strong></td><td>Bina geliştirme, T4 birlik</td><td>Komutan geliştirme, T5 birlik</td><td>KVK hazırlık, ittifak savaşları</td></tr>
+      <tr><td><strong>Kaynak Kritikliği</strong></td><td>Düşük</td><td>Orta</td><td>Çok Yüksek</td></tr>
+      <tr><td><strong>Hızlandırıcı İhtiyacı</strong></td><td>Günlük 100-200</td><td>Günlük 500-1000</td><td>Günlük 2000+</td></tr>
+      <tr><td><strong>Komutan Önceliği</strong></td><td>1 ana çift</td><td>2-3 çift</td><td>3-5 çift + uzmanlaşma</td></tr>
+      <tr><td><strong>İttifak Rolü</strong></td><td>Pasif üye</td><td>Aktif katılımcı</td><td>Lider/Yardımcı lider</td></tr>
+      <tr><td><strong>Farm Hesap İhtiyacı</strong></td><td>Opsiyonel</td><td>Önerilme</td><td>Zorunlu</td></tr>
+      <tr><td><strong>Gem Harcama</strong></td><td>Komutan çarkı</td><td>VIP + Komutan</td><td>VIP + Komutan + Etkinlikler</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔄 20M+ Sonrasında Değişen Dinamikler</h3>
+    <ul>
+      <li><strong>Kaynak Tüketimi Patlar:</strong> T5 birlik eğitimi, bina yükseltmeleri ve araştırmalar 10x daha fazla kaynak tüketir. Artık sadece ana şehir yetmez.</li>
+      <li><strong>KVK Gerçekleşir:</strong> KVK 1 (Sürgün Savaşları) artık ciddi bir savaştır. Yanlış komutan seçimi = sürgüne gönderilme.</li>
+      <li><strong>İttifak Bağımlılığı Artar:</strong> Tek başına hayatta kalmak neredeyse imkansızdır. Güçlü bir ittifak şarttır.</li>
+      <li><strong>Zaman Yönetimi Kritik:</strong> Etkinlikler, MGE, Zenith of Power gibi etkinlikler için zamanlama çok önemli.</li>
+      <li><strong>Farm Hesapları Zorunlu:</strong> Kaynak üretimi ana hesaptan yetersiz gelir. 2-3 farm hesap yönetimi gerekir.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- KAYNAK YÖNETİMİ -->
+<div class="section" id="kaynak">
+  <h2 class="section-title"><span class="icon">💎</span> Kaynak Yönetimi</h2>
+
+  <div class="box box-warn">
+    <strong>⚠️ Altın (Gümüş) En Kritik Kaynak</strong>
+    20M+ sonrasında en çok sıkıntı çekilen kaynak altındır. Komutan skill yükseltmeleri, expertise ve araştırmalar tonlarca altın tüketir. Günde 2-3M altın biriktirmek hedef olmalıdır.
+  </div>
+
+  <div class="card">
+    <h3>💎 Gem Nasıl Harcamalı? (F2P Öncelik Sırası)</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Öncelik</th><th>Harcama</th><th>Gerekçe</th><th>Günlük/ Haftalık</th></tr>
+      <tr><td><span style="color:var(--accent)">1️⃣ VIP 12</span></td><td>40K Gem</td><td>2. eşya yuvası, +25% kaynak üretimi, bedava teleport</td><td>Bir kez</td></tr>
+      <tr><td><span style="color:var(--accent)">2️⃣ Wheel of Fortune</span></td><td>Günlük bedava + 800 gem</td><td>Komutan sculpture'ları için en iyi kaynak</td><td>Günlük</td></tr>
+      <tr><td><span style="color:var(--green)">3️⃣ MGE Etkinlikleri</span></td><td>2000-4000 gem</td><td>Hızlandırıcı, kaynak, komutan ödülleri</td><td>Haftalık</td></tr>
+      <tr><td><span style="color:var(--green)">4️⃣ Zenith of Power</span></td><td>3000-5000 gem</td><td>T5 birlik, hızlandırıcı, kaynak</td><td>2 haftada bir</td></tr>
+      <tr><td><span style="color:var(--text3)">5️⃣ Arkadaşlık Çarkı</span></td><td>500 gem</td><td>Ek kaynak ve hızlandırıcı</td><td>Günlük</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚡ Hızlandırıcı Yönetimi</h3>
+    <div class="box box-success">
+      <strong>✅ Altın Kural: Asla hızlandırıcı kullanma, biriktir!</strong>
+      F2P oyuncuların en büyük hatası hızlandırıcıları anında kullanmalarıdır. Doğru etkinliklerde (MGE, Zenith) kullanıldığında 3-4x daha fazla değer elde edilir.
+    </div>
+    <h4>Hızlandırıcı Kaynakları (Günlük F2P)</h4>
+    <ul>
+      <li><strong>Günlük görevler:</strong> 100-200 dk</li>
+      <li><strong>Expedition (Sefer):</strong> 200-400 dk (günlük tamamlayın)</li>
+      <li><strong>Barbarian zinciri:</strong> 100-300 dk</li>
+      <li><strong>İttifak hediyeleri:</strong> 50-150 dk</li>
+      <li><strong>Etkinlik ödülleri:</strong> 500-2000 dk</li>
+      <li><strong>Gem harcaması (MGE):</strong> 1000-3000 dk</li>
+      <li><strong>Toplam F2P günlük:</strong> ~2000-6000 dakika</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏭 Farm Hesapları Yönetimi</h3>
+    <div class="box box-purple">
+      <strong>🎯 Farm Hesap Stratejisi</strong>
+      20M+ sonrasında minimum 2-3 farm hesap yönetmek zorunludur. Farm hesapları Japonya medeniyetinde kurulur (5% toplama hızı bonusu).
+    </div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Farm Hesap</th><th>Medeniyet</th><th>Birincil Kaynak</th><th>Seviyesi</th></tr>
+      <tr><td>Farm 1</td><td>Japonya</td><td>Odun & Taş</td><td>CH 22-25</td></tr>
+      <tr><td>Farm 2</td><td>Japonya</td><td>Gümüş & Yem</td><td>CH 22-25</td></tr>
+      <tr><td>Farm 3</td><td>Japonya</td><td>Altın (opsiyonel)</td><td>CH 20-22</td></tr>
+    </table>
+    </div>
+    <ul>
+      <li>Farm hesaplarında <strong>hiçbir hızlandırıcı kullanmayın</strong> — sadece doğal üretim</li>
+      <li>Kaynakları <strong>Trade (Ticaret)</strong> ile ana hesaba gönderin</li>
+      <li>Farm hesaplarını <strong>güvende tutun</strong> — kaynaklarınızı kaybetmek büyük darbedir</li>
+      <li>Her farm hesabı günde <strong>2-5M kaynak</strong> üretebilir</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏪 Depo (Warehouse) Yönetimi</h3>
+    <div class="box box-danger">
+      <strong>❌ Yaygın Hata: Depo kapasitesini geçmek</strong>
+      Depo dolu olduğunda kaynak ü durur. 20M+ sonrasında depo kapasitesi sürekli yetersiz kalır. Shield (kalkan) kullanarak saldırılardan korunun.
+    </div>
+    <ul>
+      <li>Depo kapasitesini <strong>sürekli yükseltin</strong></li>
+      <li>Kaynak fazlasını <strong>ittifak üyelerine bağışlayın</strong> veya <strong>kullanın</strong></li>
+      <li><strong>8 saatlik kalkan</strong> kullanarak uyurken kaynaklarınızı koruyun</li>
+      <li>Anti-scan (tarama önleme) ayarını aktif tutun</li>
+    </ul>
+  </div>
+</div>
+
+<!-- KOMUTAN REHBERİ -->
+<div class="section" id="komutan">
+  <h2 class="section-title"><span class="icon">👑</span> Komutan Rehberi — F2P Dostu En İyi Komutanlar</h2>
+
+  <div class="box box-info">
+    <strong>🎯 F2P Komutan Stratejisi</strong>
+    F2P oyuncuların en büyük avantajı: Epic ve Elite komutanlar tamamen ücretsiz maksimum seviyeye çıkarılabilir. Legendary komutanlara yatırım yapmak yerine, 3-4 Epic komutanı expertise yapmak çok daha verimlidir.
+  </div>
+
+  <h3 style="color:var(--accent);margin:1.5rem 0 1rem">🏆 KVK 1 İçin En İyi F2P Komutan Çiftleri</h3>
+  <div class="commander-grid">
+    <div class="commander-card">
+      <span class="tier tier-s">S TIER</span>
+      <div class="name">Sun Tzu + Boudica</div>
+      <div class="role">Infantry / AoE Hasar</div>
+      <div class="desc">En iyi F2P çift. Sun Tzu AoE hasar, Boudica sürekli hasar. KVK 1'de dominant.</div>
+    </div>
+    <div class="commander-card">
+      <span class="tier tier-s">S TIER</span>
+      <div class="name">Hermann + Boudica</div>
+      <div class="role">Infantry / Savunma</div>
+      <div class="desc">Hermann skill direnci + Boudica hasar. Tank + DPS kombinasyonu mükemmel.</div>
+    </div>
+    <div class="commander-card">
+      <span class="tier tier-a">A TIER</span>
+      <div class="name">Scipio + Boudica</div>
+      <div class="role">Infantry / Sağlık</div>
+      <div class="desc">Scipio sağlık bonusu + Boudica hasar. Uzun savaşlarda üstün.</div>
+    </div>
+    <div class="commander-card">
+      <span class="tier tier-a">A TIER</span>
+      <div class="name">Minamoto no Yoshitsune + Baibars</div>
+      <div class="role">Cavalry / Hız</div>
+      <div class="desc">En iyi F2P süvari çifti. Hızlı ve yüksek hasar. KVK 1'de etkili.</div>
+    </div>
+    <div class="commander-card">
+      <span class="tier tier-a">A TIER</span>
+      <div class="name">El Cid + Boudica</div>
+      <div class="role">Archer / Hasar</div>
+      <div class="desc">El Cid archer hasarı + Bondica destek. Menzilli savaş için ideal.</div>
+    </div>
+    <div class="commander-card">
+      <span class="tier tier-b">B TIER</span>
+      <div class="name">Guan Yu + Sun Tzu</div>
+      <div class="role">Infantry / AoE</div>
+      <div class="desc">Guan Yu expertise maliyeti yüksek ama güçlü. Uzun vadeli yatırım.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Komutan Yatırım Öncelik Sırası (F2P)</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Öncelik</th><th>Komutan</th><th>Maliyet</th><th>Gerekçe</th></tr>
+      <tr><td>1</td><td>Boudica (Expertise)</td><td>~380 sculpture</td><td>Her çiftte çalışır, en çok kullanılan F2P komutan</td></tr>
+      <tr><td>2</td><td>Sun Tzu (Expertise)</td><td>~380 sculpture</td><td>AoE hasar, KVK ve açık alan</td></tr>
+      <tr><td>3</td><td>Hermann (Expertise)</td><td>~380 sculpture</td><td>Tank, savunma odaklı</td></tr>
+      <tr><td>4</td><td>Scipio (Expertise)</td><td>~380 sculpture</td><td>Sağlık bonusu, dayanıklılık</td></tr>
+      <tr><td>5</td><td>Baibars (Expertise)</td><td>~380 sculpture</td><td>Süvari odaklı</td></tr>
+      <tr><td>6</td><td>Legendary (1 expertise)</td><td>~760 sculpture</td><td>Sadece 1 tane, örneğin Richard veya Alexander</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Komutan Yetenek Ağacı (Talent) Önerileri</h3>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('t1',this)">Infantry</button>
+      <button class="tab-btn" onclick="showTab('t2',this)">Cavalry</button>
+      <button class="tab-btn" onclick="showTab('t3',this)">Archer</button>
+      <button class="tab-btn" onclick="showTab('t4',this)">Gathering</button>
+    </div>
+    <div id="t1" class="tab-content active">
+      <h4>Piyade Komutanı Yetenek Ağacı</h4>
+      <ul>
+        <li><strong>1. Dal (Savaşçı):</strong> Skill hasarı +30%, Saldırı +15%</li>
+        <li><strong>2. Dal (Savunma):</strong> Sağlık +20%, Savunma +15%</li>
+        <li><strong>3. Dal (Destek):</strong> Birlik hızı +10%, Yorgunluk azaltma</li>
+        <li><strong>Öneri:</strong> 40 puan → Savaşçı dalı maks → Savunma dalı</li>
+      </ul>
+    </div>
+    <div id="t2" class="tab-content">
+      <h4>Süvari Komutanı Yetenek Ağacı</h4>
+      <ul>
+        <li><strong>1. Dal (Saldırı):</strong> Saldırı +20%, Hareket hızı +15%</li>
+        <li><strong>2. Dal (Savaşçı):</strong> Skill hasarı +25%, Kritik şans +10%</li>
+        <li><strong>3. Dal (Destek):</strong> Yorgunluk azaltma, Savaş sonrası iyileşme</li>
+        <li><strong>Öneri:</strong> 40 puan → Saldırı dalı maks → Savaşçı dalı</li>
+      </ul>
+    </div>
+    <div id="t3" class="tab-content">
+      <h4>Okçu Komutanı Yetenek Ağacı</h4>
+      <ul>
+        <li><strong>1. Dal (Saldırı):</strong> Saldırı +20%, Menzil +10%</li>
+        <li><strong>2. Dal (Savaşçı):</strong> Skill hasarı +30%, Kritik hasar +15%</li>
+        <li><strong>3. Dal (Destek):</strong> Savunma +15%, Sağlık +10%</li>
+        <li><strong>Öneri:</strong> 40 puan → Savaşçı dalı maks → Saldırı dalı</li>
+      </ul>
+    </div>
+    <div id="t4" class="tab-content">
+      <h4>Toplama Komutanı Yetenek Ağacı</h4>
+      <ul>
+        <li><strong>Gathering komutanda sadece gathering dalını doldurun</strong></li>
+        <li>Toplama hızı +30%, Kapasite +30%, Bonus kaynak +20%</li>
+        <li>En iyi F2P toplama komutanları: <strong>Sarka, Joan of Arc, Cleopatra</strong></li>
+        <li>Toplama komutanını asla savaşa göndermeyin!</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MEDENİYET -->
+<div class="section" id="medeni">
+  <h2 class="section-title"><span class="icon">🏛️</span> Medeniyet Seçimi</h2>
+
+  <div class="card">
+    <h3>📊 Medeniyet Tier Listesi (F2P İçin)</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Tier</th><th>Medeniyet</th><th>Bonus</th><th>En İyi</th></tr>
+      <tr><td><span style="color:#f59e0b">S</span></td><td><strong>Almanya</strong></td><td>+5% eğitim hızı, +10% AP kazanımı, +5% süvari saldırısı</td><td>Genel amaçlı, KVK</td></tr>
+      <tr><td><span style="color:#f59e0b">S</span></td><td><strong>Çin</strong></td><td>+3% bina hızı, +5% savunma, +5% sağlık</td><td>Erken oyun, güç büyütme</td></tr>
+      <tr><td><span style="color:#3b82f6">A</span></td><td><strong>Fransa</strong></td><td>+5% birlik sağlığı, +10% iyileşme hızı</td><td>Tank, savunma</td></tr>
+      <tr><td><span style="color:#3b82f6">A</span></td><td><strong>Kore</strong></td><td>+3% araştırma hızı, +5% okçu saldırısı</td><td>Teknoloji odaklı</td></tr>
+      <tr><td><span style="color:#3b82f6">A</span></td><td><strong>Osmanlı</strong></td><td>+5% okçu saldırısı, +5% kuşatma hasarı</td><td>Archer odaklı</td></tr>
+      <tr><td><span style="color:#10b981">B</span></td><td><strong>Japonya</strong></td><td>+5% toplama hızı, +3% eğitim hızı</td><td>Farm hesapları</td></tr>
+      <tr><td><span style="color:#10b981">B</span></td><td><strong>İngiltere</strong></td><td>+5% piyade savunması, +5% okçu saldırısı</td><td>Savunma</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔄 Medeniyet Geçiş Stratejisi</h3>
+    <div class="box box-success">
+      <strong>✅ Önerilen Geçiş Rotası:</strong>
+      <br><br>
+      <strong>Erken Oyun (CH 1-25):</strong> Çin → Bina hızı bonusu ile hızlı büyüme
+      <br>
+      <strong>Orta Oyun (KVK 1 öncesi):</strong> Almanya → Eğitim hızı ve AP bonusu
+      <br>
+      <strong>KVK 1 sırasında:</strong> Birlik tipinize göre → Süvari=Almanya, Archer=Osmanlı, İnfantry=Fransa
+      <br>
+      <strong>Farm hesapları:</strong> Japonya (her zaman)
+    </div>
+    <ul>
+      <li>Medeniyet değiştirmek <strong>10K gem</strong> maliyetlidir — F2P için ciddi bir yatırım</li>
+      <li>İlk geçişi <strong>CH 25'ten sonra</strong> yapın</li>
+      <li>Medeniyet değiştiğinde <strong>birlik tipi bonusu kaybolmaz</strong> — sadece aktif bonus değişir</li>
+      <li>KVK öncesi medeniyet değişikliği <strong>72 saat bekleme</strong> gerektirir</li>
+    </ul>
+  </div>
+</div>
+
+<!-- KVK STRATEJİSİ -->
+<div class="section" id="kvk">
+  <h2 class="section-title"><span class="icon">⚔️</span> KVK Stratejisi — Sürgün Savaşları</h2>
+
+  <div class="box box-danger">
+    <strong>⚠️ KVK 1 En Önemli Kural: Ölü Birlik Eğitmeyin!</strong>
+    KVK 1'de güç = hayatta kalan birlik sayısı. Ölü birlikler güç vermez. Kaynaklarınızı canlı birlik eğitmeye harcayın, ölü birlikleri "iyileştirerek" geri kazanın.
+  </div>
+
+  <div class="card">
+    <h3>📅 KVK 1 Hazırlık Takvimi</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Zaman</th><th>Yapılması Gereken</th><th>Detay</th></tr>
+      <tr><td><strong>KVK Öncesi 60 gün</strong></td><td>T5 birlik araştırması başlat</td><td>En az 30-60 günlük hızlandırıcı biriktir</td></tr>
+      <tr><td><strong>KVK Öncesi 30 gün</strong></td><td>Kaynak biriktirmeye başla</td><td>Her kaynaktan minimum 300M</td></tr>
+      <tr><td><strong>KVK Öncesi 14 gün</strong></td><td>Hızlandırıcı biriktir</td><td>Minimum 100K dakika toplam</td></tr>
+      <tr><td><strong>KVK Öncesi 7 gün</strong></td><td>Komutan yeteneklerini ayarla</td><td>Savaş odaklı yetenek ağacı</td></tr>
+      <tr><td><strong>KVK Öncesi 3 gün</strong></td><td>İttifak koordinasyonu</td><td>Savunma pozisyonları, rally liderleri</td></tr>
+      <tr><td><strong>KVK Başlangıcı</strong></td><td>Aktif katılım</td><td>Her savaşa katılın, AFK kalmayın</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 KVK 1 Savaş Stratejisi (F2P)</h3>
+    <h4>Savunma Stratejisi</h4>
+    <ul>
+      <li><strong>Kale Savunması:</strong> En güçlü komutan çiftini kaleye koyun</li>
+      <li><strong>Garnizon:</strong> Her zaman dolu tutun — boş garnizon = kolay hedef</li>
+      <li><strong>Kalkan:</strong> 8 saatlik kalkanları akşam kullanın (uyku saatleri)</li>
+      <li><strong>Teleport:</strong> Saldırı altındayken güvenli noktaya ışınlanın</li>
+    </ul>
+    <h4>Saldırı Stratejisi</h4>
+    <ul>
+      <li><strong>Rally Lideri:</strong> İttifak lideri rally başlatmalı, siz katılmalısınız</li>
+      <li><strong>Hedef Seçimi:</strong> Zayıf oyuncuları hedef alın (güç farkı 2x altı)</li>
+      <li><strong>Zamanlama:</strong> Rakip AFK iken saldırın (gece saatleri)</li>
+      <li><strong>Birlik Yönetimi:</strong> Ölü birlikleri iyileştirin, yenisini eğitin</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏆 KVK 1 Ödül Optimizasyonu</h3>
+    <div class="box box-warn">
+      <strong>⚠️ F2P İçin Kritik: Ödül puanlarını doğru optimize edin!</strong>
+      KVK ödülleri ittifak toplam puanına göre verilir. F2P olarak büyük ittifakta olmak daha avantajlıdır.
+    </div>
+    <ul>
+      <li><strong>1. Hedef:</strong> İttifakın 10. sırasına girmek (yeterli ödül)</li>
+      <li><strong>2. Hedef:</strong> Kişisel puan için aktif savaşa katılmak</li>
+      <li><strong>3. Hedef:</strong> Kale yakma puanları (flame points)</li>
+      <li><strong>4. Hedef:</strong> Öldürme puanı (kill points) — en yüksek puan</li>
+    </ul>
+  </div>
+</div>
+
+<!-- YAPILMASI GEREKENLER -->
+<div class="section" id="yapilmali">
+  <h2 class="section-title"><span class="icon">✅</span> Yapılması Gerekenler (DO's)</h2>
+
+  <div class="card">
+    <h3>📋 Günlük Rutin</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>#</th><th>Görev</th><th>Önem</th><th>Tahmini Süre</th></tr>
+      <tr><td>1</td><td>Günlük görevleri tamamla</td><td>🔴 Kritik</td><td>5 dk</td></tr>
+      <tr><td>2</td><td>Expedition (Sefer) tamamla</td><td>🔴 Kritik</td><td>10 dk</td></tr>
+      <tr><td>3</td><td>Barbarian zinciri (25 saat)</td><td>🔴 Kritik</td><td>15 dk</td></tr>
+      <tr><td>4</td><td>Wheel of Fortune çevir</td><td>🔴 Kritik</td><td>2 dk</td></tr>
+      <tr><td>5</td><td>İttifak hediyelerini topla</td><td>🟡 Önemli</td><td>2 dk</td></tr>
+      <tr><td>6</td><td>İttifak teknolojisine bağış</td><td>🟡 Önemli</td><td>2 dk</td></tr>
+      <tr><td>7</td><td>Kaynak topla (toplama komutanı ile)</td><td>🟡 Önemli</td><td>5 dk</td></tr>
+      <tr><td>8</td><td>Farm hesaplarını kontrol et</td><td>🟡 Önemli</td><td>5 dk</td></tr>
+      <tr><td>9</td><td>MGE/Zenith etkinliklerini kontrol et</td><td>🟢 Normal</td><td>3 dk</td></tr>
+      <tr><td>10</td><td>Aktif savaşa katıl (varsa)</td><td>🔴 Kritik</td><td>30+ dk</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📈 Haftalık Hedefler</h3>
+    <ul>
+      <li><strong>VIP puanı:</strong> Haftada 500-1000 VIP puanı biriktirin (hedef: VIP 12)</li>
+      <li><strong>Komutan sculpture:</strong> Haftada 50-100 sculpture biriktirin</li>
+      <li><strong>Kaynak:</strong> Haftada her kaynaktan 50M+ biriktirin</li>
+      <li><strong>Hızlandırıcı:</strong> Haftada 10K+ dakika biriktirin</li>
+      <li><strong>İttifak etkinliği:</strong> Tüm ittifak etkinliklerine katılın</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Aylık Hedefler</h3>
+    <ul>
+      <li><strong>1 komutan expertise:</strong> Ayda 1 komutan expertise yapmaya çalışın</li>
+      <li><strong>1 seviye CH:</strong> City Hall 1 seviye yükseltin</li>
+      <li><strong>1 teknoloji:</strong> Akademi'de 1 ana teknoloji tamamlayın</li>
+      <li><strong>Farm hesap:</strong> Yeni bir farm hesap açın (toplam 3-4 olmalı)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>💡 Altın Kurallar</h3>
+    <div class="box box-success">
+      <strong>✅ 1. Birlik Eğitiminde Zincir Yapın</strong>
+      Barbarian saldırılarında 25 saatlik zincir yapın. Bu, en verimli hızlandırıcı kullanımıdır.
+    </div>
+    <div class="box box-success">
+      <strong>✅ 2. Toplama Komutansız Asla Toplama Yapmayın</strong>
+      Toplama komutanı olmadan toplama yapmak %30-50 daha az kaynak demektir.
+    </div>
+    <div class="box box-success">
+      <strong>✅ 3. İttifak Bağışı Yapın</strong>
+      Günde 10-20 bağış yaparak ittifak puanı kazanın. Bu sizi güçlü üyeler arasında gösterir.
+    </div>
+    <div class="box box-success">
+      <strong>✅ 4. Etkinlik Öncesi Hazırlık Yapın</strong>
+      Zenith of Power, MGE gibi etkinliklerden 1 hafta önce hızlandırıcı ve kaynak biriktirin.
+    </div>
+    <div class="box box-success">
+      <strong>✅ 5. Anti-Scan Kullanın</strong>
+      Anti-scan aktifken rakipler güçünüzü göremez. Bu stratejik avantaj sağlar.
+    </div>
+  </div>
+</div>
+
+<!-- YAPILMAMASI GEREKENLER -->
+<div class="section" id="yapmamali">
+  <h2 class="section-title"><span class="icon">❌</span> Yapılmaması Gerekenler (DON'Ts)</h2>
+
+  <div class="card">
+    <h3>🚫 Kritik Hatalar</h3>
+    
+    <div class="box box-danger">
+      <strong>❌ 1. Hızlandırıcıları Anında Kullanmayın</strong>
+      F2P oyuncuların en büyük hatası. Hızlandırıcıları MGE, Zenith gibi etkinliklerde kullanın. Normalde kullanmak 3-4x kayıp demektir.
+    </div>
+
+    <div class="box box-danger">
+      <strong>❌ 2. T5 Birlik Eğitmeyin (Eğer KVK Yoksa)</strong>
+      T5 birlikler çok pahalıdır ve KVK dışında çok az kullanılır. T4 ile KVK'ya hazırlanın, KVK sonrası T5'e geçin.
+    </div>
+
+    <div class="box box-danger">
+      <strong>❌ 3. Birden Fazla Birlik Tipine Yatırım Yapmayın</strong>
+      F2P olarak sadece 1 birlik tipine (piyade, süvari veya okçu) odaklanın. 3'e bölünmek = hiçbirinde güçlü olmamak.
+    </div>
+
+    <div class="box box-danger">
+      <strong>❌ 4. Legendary Komutana Erken Yatırım Yapmayın</strong>
+      Legendary komutan expertise maliyeti 2x'dir. Önce 3-4 Epic komutan expertise yapın, sonra Legendary'ye geçin.
+    </div>
+
+    <div class="box box-danger">
+      <strong>❌ 5. Kalkansız Uyumayın</strong>
+      Uyurken kalkan olmadan online olmak = kaynaklarınızı kaybetmek. Her zaman 8 saatlik kalkan kullanın.
+    </div>
+
+    <div class="box box-danger">
+      <strong>❌ 6. Tek Başına Savaşmayın</strong>
+      20M+ sonrasında tek başına savaşmak intihar gibidir. İttifak rally'lerine katılın, destek alın.
+    </div>
+
+    <div class="box box-danger">
+      <strong>❌ 7. Kaynakları Depoda Biriktirmeyin</strong>
+      Depodaki kaynaklar saldırı hedefidir. Fazla kaynakları kullanın, bağışlayın veya harcayın.
+    </div>
+
+    <div class="box box-danger">
+      <strong>❌ 8. VIP Puanlarını Yanlış Harcamayın</strong>
+      VIP puanlarını eşya almak için harcamayın. Sadece VIP seviyesi yükseltmek için kullanın.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ Yaygın F2P Hataları</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Hata</th><th>Sonuç</th><th>Doğru Yaklaşım</th></tr>
+      <tr><td>T5'e erken geçiş</td><td>Kaynak tükenmesi, KVK'da zayıflık</td><td>T4 ile KVK hazırlığı, sonra T5</td></tr>
+      <tr><td>Legendary odak</td><td>1 komutan güçlü, diğerlerini zayıf</td><td>Önce 3-4 Epic expertise</td></tr>
+      <tr><td>Farm hesabı yok</td><td>Kaynak yetersizliği</td><td>Minimum 2-3 farm hesap</td></tr>
+      <tr><td>Hızlandırıcı harcama</td><td>Etkinliklerde yetersizlik</td><td>Biriktir, etkinliklerde kullan</td></tr>
+      <tr><td>Kalkansız online</td><td>Kaynak kaybı</td><td>Her zaman kalkan kullan</td></tr>
+      <tr><td>Tek birlik tipi yok</td><td>Zayıf çoklu tip</td><td>1 tip odak, maksimum güç</td></tr>
+      <tr><td>İttifak etkinliği yok</td><td>Yavaş gelişim</td><td>Tüm etkinliklere katıl</td></tr>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- İPUÇLARI -->
+<div class="section" id="hile">
+  <h2 class="section-title"><span class="icon">🎯</span> İpuçları & Gizli Mekanikler</h2>
+
+  <div class="card">
+    <h3>💎 Gizli Mekanikler</h3>
+    
+    <div class="box box-purple">
+      <strong>🎯 1. Power Manipülasyonu</strong>
+      Güç rakamınızı düşük tutarak daha zayıf rakiplere karşı oynayabilirsiniz. Gereksiz birlik eğitmekten kaçının, sadece ihtiyacınız olan kadar eğitin.
+    </div>
+
+    <div class="box box-purple">
+      <strong>🎯 2. "Dead Troops" Stratejisi</strong>
+      KVK öncesi birlik kaybedip iyileştirmek güç vermez. Canlı birlik eğitmek her zaman daha iyidir.
+    </div>
+
+    <div class="box box-purple">
+      <strong>🎯 3. Zaman Dilimi Avantajı</strong>
+      Rakibinizin gece olduğu saatlerde saldırın. AFK oyuncular daha kolay hedef.
+    </div>
+
+    <div class="box box-purple">
+      <strong>🎯 4. İttifak Sınırı Teleportu</strong>
+      İttifak sınırına teleport olarak güvenli noktaya ışınlanabilirsiniz. Saldırı altındayken kullanın.
+    </div>
+
+    <div class="box box-purple">
+      <strong>🎯 5. "Ninja" Teleport</strong>
+      Saldırı gelmeden hemen önce başka bir noktaya teleport olun. Rakip boşa saldırır.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Etkinlik Optimizasyonu</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Etkinlik</th><th>Ne Zaman</th><th>F2P Stratejisi</th></tr>
+      <tr><td><strong>Mightiest Governor (MGE)</strong></td><td>Haftalık</td><td>Sadece 4. aşamaya kadar gem harca</td></tr>
+      <tr><td><strong>Zenith of Power</strong></td><td>2 haftada bir</td><td>Tüm hızlandırıcıları bu etkinlikte kullan</td></tr>
+      <tr><td><strong>Wheel of Fortune</strong></td><td>Günlük</td><td>Bedava çevir + 800 gem</td></tr>
+      <tr><td><strong>Ark of Osiris</strong</td><td>Haftalık</td><td>İttifak ile katıl, bireysel değil</td></tr>
+      <tr><td><strong>Pre-KVK Training</strong></td><td>KVK öncesi</td><td>Tüm hızlandırıcıları biriktir, bu etkinlikte kullan</td></tr>
+      <tr><td><strong>Expedition</strong></td><td>Günlük</td><td>Her zaman tamamla</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔧 Ekipman Stratejisi</h3>
+    <ul>
+      <li><strong>Erken oyun:</strong> Yeşil (Rare) ekipman yeterli — maviye geçmeyin</li>
+      <li><strong>Orta oyun:</strong> Mavi (Epic) ekipman üretmeye başlayın</li>
+      <li><strong>20M+ sonrası:</strong> Mor (Legendary) ekipman hedefleyin</li>
+      <li><strong>Öncelik:</strong> Silah > Zırh > Bot > Kask > Yüzük</li>
+      <li><strong>F2P ipucu:</strong> Ekipman üretimi için Barbarian Fort'ları sürekli vurun</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="section" id="checklist">
+  <h2 class="section-title"><span class="icon">📝</span> Günlük / Haftalık Checklist</h2>
+
+  <div class="card">
+    <h3>✅ Günlük Checklist (Her Gün)</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>✓</th><th>Görev</th><th>Kategori</th></tr>
+      <tr><td>☐</td><td>Günlük görevleri tamamla</td><td>Temel</td></tr>
+      <tr><td>☐</td><td>Expedition tamamla</td><td>Temel</td></tr>
+      <tr><td>☐</td><td>Wheel of Fortune çevir</td><td>Gem</td></tr>
+      <tr><td>☐</td><td>Barbarian zinciri (25 saat)</td><td>Hızlandırıcı</td></tr>
+      <tr><td>☐</td><td>İttifak hediyelerini topla</td><td>İttifak</td></tr>
+      <tr><td>☐</td><td>İttifak teknolojisine bağış yap</td><td>İttifak</td></tr>
+      <tr><td>☐</td><td>Kaynak topla (toplama komutanı ile)</td><td>Kaynak</td></tr>
+      <tr><td>☐</td><td>Farm hesaplarını kontrol et</td><td>Farm</td></tr>
+      <tr><td>☐</td><td>MGE/Zenith etkinliğini kontrol et</td><td>Etkinlik</td></tr>
+      <tr><td>☐</td><td>Aktif savaşa katıl</td><td>Savaş</td></tr>
+      <tr><td>☐</td><td>Kalkan kontrolü (uyumadan önce)</td><td>Güvenlik</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📅 Haftalık Checklist</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>✓</th><th>Görev</th><th>Kategori</th></tr>
+      <tr><td>☐</td><td>VIP puanı durumunu kontrol et</td><td>VIP</td></tr>
+      <tr><td>☐</td><td>Komutan sculpture hedefini kontrol et</td><td>Komutan</td></tr>
+      <tr><td>☐</td><td>Kaynak stokunu kontrol et</td><td>Kaynak</td></tr>
+      <tr><td>☐</td><td>Hızlandırıcı stokunu kontrol et</td><td>Hızlandırıcı</td></tr>
+      <tr><td>☐</td><td>İttifak etkinliklerine katıl</td><td>İttifak</td></tr>
+      <tr><td>☐</td><td>Farm hesaplarını optimize et</td><td>Farm</td></tr>
+      <tr><td>☐</td><td>KVK hazırlık durumunu kontrol et</td><td>KVK</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 20M+ F2P "Altın Kural" Özeti</h3>
+    <div class="box box-success" style="font-size:1.1rem;text-align:center;padding:1.5rem">
+      <strong style="font-size:1.3rem">💎 1 Tip + 1 Çift + 1 İttifak + Sabır = Başarı</strong>
+      <br><br>
+      Bir tip birliğe odaklan, bir güçlü komutan çifti geliştir, aktif bir ittifakta ol ve sabırlı ol.
+      <br>
+      F2P olarak 100M+ güç mümkün — sadece doğru strateji ve disiplin gerekiyor.
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>⚔️ Rise of Kingdoms 20M+ F2P Rehber — 2025/2026 Güncel</p>
+  <p style="margin-top:.5rem">Bu rehber topluluk deneyimleri, YouTube içerikleri ve forum tartışmalarından derlenmiştir.</p>
+  <p style="margin-top:.5rem;color:var(--text3)">Tüm bilgiler eğitim amaçlıdır. Oyun içi güncellemelerle değişiklik gösterebilir.</p>
+</footer>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+// Smooth scroll for nav
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
